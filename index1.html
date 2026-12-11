@@ -402,6 +402,31 @@
         transform: scale(1);
     }
 }
+
+@keyframes tricolorEntry {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(35px);
+        filter: blur(10px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.1) translateY(-5px);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 0 10px rgba(255, 153, 51, 0.5));
+    }
+}
+
+#tricolorSection.show {
+    display: block !important;
+    animation: tricolorEntry 1.5s ease-out forwards;
+}
   
   </style>
 </head>
@@ -423,7 +448,7 @@
   letter-spacing:1px;
   
 ">
-  Happy Birthday  Richa Ji  🎂✨
+ 🔱 Happy Birthday  Richa Ji  🎂✨
 </h1>
      <p class="subtitle">
   Today is your special day! ✨<br>
@@ -519,13 +544,83 @@
       color:white; padding:18px 30px; margin:20px auto; width:fit-content; 
       border-radius:20px; 
       ">
-    🎂✨ Happiest Birthday to , Richa Ji! 🎉💐
+    🎂✨ Happiest Birthday to , Richa Ji! 🔱🎉
     </div>
 
         <div class="date">
            <h3>Rise Roar Revolt</h3>
           <h3>13 December</h3>
         </div>
+
+      </div>
+      
+
+    </div>
+
+
+
+<div class="photos">
+       <div class="photo-card">
+
+        
+         <div   class="photo-name"
+     style="font-size:32px;
+      
+      font-weight:bold; 
+      text-align:center;
+      color:white; padding:18px 30px; margin:20px auto; width:fit-content; 
+      border-radius:20px; 
+      ">
+        
+        <h1 id="tricolorSection" class="fw-bold mb-2"
+    style="
+        display: none;
+        text-align: center;
+        font-size: clamp(24px, 6vw, 48px);
+        background: linear-gradient(
+            to bottom,
+            #FF9933 0%,
+            #FF9933 33%,
+            #FFFFFF 33%,
+            #FFFFFF 66%,
+            #138808 66%,
+            #138808 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.3;
+        letter-spacing: 2px;
+        overflow-wrap: anywhere;
+    ">
+    ⚔️ RICHA JI ⚔️
+</h1>
+
+        <h2 class="fw-bold mb-0"
+            style="
+                font-size: clamp(20px, 4vw, 30px);
+                color: #FFFFFF;
+                letter-spacing: 4px;
+                text-shadow: 0 0 10px #FF9933;
+            ">
+            
+        </h2>
+       <div>
+           <button
+                id="playBtn4"
+                class="btn music"
+                onclick="playAudio4()"
+                style="margin: 10px;">
+                🔊 Play  Song
+            </button>
+
+            <audio id="audioPlayer4" preload="auto">
+                <source src="sannk.mp4" type="audio/mp4">
+            </audio>
+       </div> 
+    </div>
+
+       
 
       </div>
       
@@ -549,68 +644,92 @@
  </main>
  <script>
 
-  function playAudio() {
-    const audio1 = document.getElementById("audioPlayer");
-    const audio2 = document.getElementById("audioPlayer2");
-    const audio3 = document.getElementById("audioPlayer3");
+  function stopOtherAudios(currentAudio) {
+    const audios = [
+        "audioPlayer",
+        "audioPlayer2",
+        "audioPlayer3",
+        "audioPlayer4"
+    ];
+
+    audios.forEach(id => {
+        const audio = document.getElementById(id);
+
+        if (audio && audio !== currentAudio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    });
+}
+
+function playAudio() {
+    const audio = document.getElementById("audioPlayer");
     const button = document.getElementById("playBtn");
-    audio2.pause();
-    audio2.currentTime = 0;
 
-    audio3.pause();
-    audio3.currentTime = 0;
+    stopOtherAudios(audio);
 
-    if (audio1.paused) {
-        audio1.play();
+    if (audio.paused) {
+        audio.play();
         button.innerHTML = "⏸️ Pause Oscar Awarded song";
     } else {
-        audio1.pause();
+        audio.pause();
         button.innerHTML = "🔊 Play Oscar Awarded song";
     }
 }
 
-
 function playAudio2() {
-    const audio1 = document.getElementById("audioPlayer");
-    const audio2 = document.getElementById("audioPlayer2");
-    const audio3 = document.getElementById("audioPlayer3");
+    const audio = document.getElementById("audioPlayer2");
     const button = document.getElementById("playBtn2");
-    audio1.pause();
-    audio1.currentTime = 0;
 
-    audio3.pause();
-    audio3.currentTime = 0;
+    stopOtherAudios(audio);
 
-    if (audio2.paused) {
-        audio2.play();
+    if (audio.paused) {
+        audio.play();
         button.innerHTML = "⏸️ Pause Song";
     } else {
-        audio2.pause();
+        audio.pause();
         button.innerHTML = "🔊 Play Song";
     }
 }
-
 
 function playAudio3() {
-    const audio1 = document.getElementById("audioPlayer");
-    const audio2 = document.getElementById("audioPlayer2");
-    const audio3 = document.getElementById("audioPlayer3");
+    const audio = document.getElementById("audioPlayer3");
     const button = document.getElementById("playBtn3");
-    audio1.pause();
-    audio1.currentTime = 0;
 
-    audio2.pause();
-    audio2.currentTime = 0;
+    stopOtherAudios(audio);
 
-    if (audio3.paused) {
-        audio3.play();
-        button.innerHTML = "⏸️ wait 2min after play";
+    if (audio.paused) {
+        audio.play();
+        button.innerHTML = "⏸️ RRR (Rise Roar Revolt)";
     } else {
-        audio3.pause();
-        button.innerHTML = "🔊 Play Song";
+        audio.pause();
+        button.innerHTML = "🔊  Play song";
     }
 }
 
+function playAudio4() {
+    const audio = document.getElementById("audioPlayer4");
+    const button = document.getElementById("playBtn4");
+    const tricolor = document.getElementById("tricolorSection");
+    stopOtherAudios(audio);
+
+    if (audio.paused) {
+        audio.play();
+        button.innerHTML = "⏸️ wait 30 sec after click and listen full song";
+        tricolor.style.display = "none";
+        
+        setTimeout(() => {
+            if (!audio.paused) {
+                tricolor.style.display = "block";
+                tricolor.classList.add("show");
+            }
+        }, 30000);
+
+    } else {
+        audio.pause();
+        button.innerHTML = "🔊 Play  Song";
+    }
+}
 
 
     const balloonTypes = [
